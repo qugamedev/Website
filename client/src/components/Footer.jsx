@@ -20,7 +20,7 @@ function Footer() {
           <div className="flex items-center justify-center gap-6">
             {/* Discord */}
             <a
-              href="https://discord.gg/ZR5ux7yzwt"
+              href="https://discord.gg/P64Gpjnz3n"
               target="_blank"
               rel="noopener noreferrer"
               className="transition-transform hover:scale-110"
