@@ -126,7 +126,7 @@ export default Footer;
             >
               <div
                 className='TypeYourEmail'
-                style={{ textAlign: "center", color: "#C1C1C1", fontSize: 20, fontFamily: "Lexend Deca", fontWeight: "700", wordWrap: "break-word" }}
+                style={{ textAlign: "center", color: "#C1C1C1", fontSize: 20, fontFamily: "var(--font-body)", fontWeight: "700", wordWrap: "break-word" }}
               >
                 <input style={{width: 173, background: "inherit"}}  placeholder='Type your email...'></input>
               </div>
@@ -147,7 +147,7 @@ export default Footer;
             >
               <div
                 className='Subscribe'
-                style={{ textAlign: "center", color: "white", fontSize: 20, fontFamily: "Lexend Deca", fontWeight: "700", wordWrap: "break-word" }}
+                style={{ textAlign: "center", color: "white", fontSize: 20, fontFamily: "var(--font-body)", fontWeight: "700", wordWrap: "break-word" }}
               >
                 <button>Subscribe</button>
               </div>

@@ -218,7 +218,7 @@ export default function CommunityForm({ isOpen, onClose }) {
             • Extreme Violence <br />
             • Depictions of Abuse (I.e., Substance Abuse, Domestic Abuse, etc.) <br />
             • Psychological Distress <br />
-            Failure to do so may leave your game to be not be included on the Community Projects page.
+            Failure to do so may leave your game to be not be included on the Games page.
           </label>
           <br /> <br />
 
@@ -255,7 +255,7 @@ export default function CommunityForm({ isOpen, onClose }) {
           </div>
 
           <label className="flex text-left text-gray-300 sm:text-sm text-xs pt-1">
-            • This will be the image used on the Community Projects page.
+            • This will be the image used on the Games page.
           </label>
           {errors.image && (
             <p className="mt-1 sm:text-sm text-xs text-fuchsia-500">{errors.image.message}</p>

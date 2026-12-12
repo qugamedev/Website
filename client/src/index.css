@@ -3,13 +3,20 @@
 @tailwind utilities;
 
 #root {
-  min-width: 375;
+  min-width: 275px;
+}
+
+/* Fonts (design A "Polish"). display = big titles, ui = buttons/nav/labels, body = paragraphs. */
+:root {
+  --font-display: 'Brick Sans', Impact, sans-serif;
+  --font-ui: 'Archivo Black', system-ui, sans-serif;
+  --font-body: 'Lexend Deca', system-ui, sans-serif;
 }
 
 body {
   margin: 0;
-  font-family: 'Archivo Black', serif;
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -49,6 +56,18 @@ body {
   cursor: url("./assets/images/cursor/cursor_idle.svg") 8 8, auto;
 }
 
+/* Dark page colour behind the content, so overscroll (rubber-band) at the top or bottom
+   shows dark, not the browser's white default. No bounce past the page edges. */
+html {
+  background-color: #111111;
+  overscroll-behavior-y: none;
+}
+body,
+body.chakra-ui-light {
+  background: transparent !important; /* Chakra's light mode paints body white; the page backdrop and html carry the colour */
+  overscroll-behavior-y: none;
+}
+
 a,
 button,
 [role="button"],
@@ -56,4 +75,264 @@ input,
 select,
 textarea {
   cursor: url("./assets/images/cursor/cursor_point.svg") 8 8, pointer;
+}
+
+/* Looping "Loading..." indicator */
+.loading-dots span {
+  display: inline-block;
+  animation: loading-dot 1.4s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes loading-dot {
+  0%, 80%, 100% { opacity: 0.2; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-0.2em); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-dots span { animation: none; opacity: 1; }
+}
+
+/* Big headings may break inside a very long word instead of widening the page. */
+h1, h2 { overflow-wrap: anywhere; }
+
+/* Lenis smooth scrolling (desktop mouse only, see SmoothScroll.jsx). Standard Lenis hooks. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* Join buttons (basketball feel, see BouncyButtons.jsx): hover lifts, leaving or clicking drops with damped bounces. */
+.bouncy { transition: background-color 0.2s, color 0.2s, border-color 0.2s; will-change: transform; }
+.bouncy.bouncy-lift { transform: scale(1.1); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s; }
+.bouncy.bouncy-drop { animation: qgdc-drop 0.9s ease-out both; }
+@keyframes qgdc-drop {
+  0% { transform: scale(1.1); }
+  18% { transform: scale(0.84); }
+  34% { transform: scale(1.06); }
+  48% { transform: scale(0.95); }
+  60% { transform: scale(1.025); }
+  72% { transform: scale(0.985); }
+  84% { transform: scale(1.008); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bouncy.bouncy-lift { transform: scale(1.03); transition: transform 0.2s ease-out; }
+  .bouncy.bouncy-drop { animation: qgdc-drop-soft 0.2s ease-out both; }
+}
+@keyframes qgdc-drop-soft {
+  from { transform: scale(1.03); }
+  to { transform: scale(1); }
+}
+
+/* Click pop: JS adds a ring and a few squares at each click (see ClickPop.jsx). */
+.qgdc-pop-ring {
+  position: fixed;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 2px solid #22d3ee;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: qgdc-pop-ring 0.35s ease-out forwards;
+}
+.qgdc-pop-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: qgdc-pop-dot 0.45s ease-out forwards;
+}
+@keyframes qgdc-pop-ring {
+  from { transform: scale(0.3); opacity: 1; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+@keyframes qgdc-pop-dot {
+  to { transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(120deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qgdc-pop-ring,
+  .qgdc-pop-dot { display: none; }
+}
+
+/* Home hero: the tilted square and the pentagon ring (from the artwork) bounce inside their own areas.
+   Each shape moves on two timers (x and y) so the path looks like a bounce.
+   Phones: smaller travel and no pentagon. Reduced motion: slower, smaller travel, but still moving. */
+.qgdc-hero-shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.qgdc-hero-shapes svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.qgdc-hero-shapes {
+  --qgdc-ax: 70px;
+  --qgdc-ay: 50px;
+  --qgdc-px: 30px;
+  --qgdc-py: 25px;
+  --qgdc-sq-time-x: 9s;
+  --qgdc-sq-time-y: 6.5s;
+  --qgdc-pent-time-x: 12s;
+  --qgdc-pent-time-y: 8s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qgdc-hero-shapes {
+    --qgdc-ax: 24px;
+    --qgdc-ay: 18px;
+    --qgdc-px: 12px;
+    --qgdc-py: 10px;
+    --qgdc-sq-time-x: 30s;
+    --qgdc-sq-time-y: 22s;
+    --qgdc-pent-time-x: 36s;
+    --qgdc-pent-time-y: 26s;
+  }
+}
+@media (max-width: 639px) {
+  .qgdc-hero-shapes {
+    --qgdc-ax: 40px;
+    --qgdc-ay: 30px;
+  }
+  .qgdc-pent-x { display: none; }
+}
+.qgdc-sq-x, .qgdc-sq-y, .qgdc-pent-x, .qgdc-pent-y { will-change: transform; }
+@media (prefers-reduced-motion: no-preference), (prefers-reduced-motion: reduce) {
+  .qgdc-sq-x { animation: qgdc-sq-x var(--qgdc-sq-time-x) ease-in-out infinite alternate; }
+  .qgdc-sq-y { animation: qgdc-sq-y var(--qgdc-sq-time-y) ease-in-out infinite alternate; }
+  .qgdc-pent-x { animation: qgdc-pent-x var(--qgdc-pent-time-x) ease-in-out infinite alternate; }
+  .qgdc-pent-y { animation: qgdc-pent-y var(--qgdc-pent-time-y) ease-in-out infinite alternate; }
+}
+@keyframes qgdc-sq-x {
+  from { transform: translateX(calc(-1 * var(--qgdc-ax))); }
+  to { transform: translateX(var(--qgdc-ax)); }
+}
+@keyframes qgdc-sq-y {
+  from { transform: translateY(calc(-1 * var(--qgdc-ay))); }
+  to { transform: translateY(var(--qgdc-ay)); }
+}
+@keyframes qgdc-pent-x {
+  from { transform: translateX(calc(-1 * var(--qgdc-px))); }
+  to { transform: translateX(var(--qgdc-px)); }
+}
+@keyframes qgdc-pent-y {
+  from { transform: translateY(calc(-1 * var(--qgdc-py))); }
+  to { transform: translateY(var(--qgdc-py)); }
+}
+
+/* Hero pentagon ring: a quick flick (spin) about every 4.5 seconds, on top of its bounce. */
+.qgdc-pent-spin {
+  transform-box: view-box;
+  transform-origin: 946px 643px;
+  animation: qgdc-flick 4.5s ease-in-out infinite;
+}
+@keyframes qgdc-flick {
+  0%, 78% { transform: rotate(0deg); }
+  92%, 100% { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qgdc-pent-spin { animation-duration: 9s; }
+}
+
+/* Inner pages (Events, Community Projects, About): Home design A backdrop, fixed behind the content. */
+.qgdc-page-backdrop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.qgdc-page-backdrop svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.qgdc-dots-l,
+.qgdc-dots-r {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  display: none;
+  opacity: 0.6;
+}
+@media (min-width: 640px) {
+  .qgdc-dots-l,
+  .qgdc-dots-r { display: block; }
+}
+.qgdc-dots-l {
+  left: 0;
+  background-image: radial-gradient(circle, #ff00d4cc 4px, transparent 2px);
+  background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(to right, black 0%, transparent 100%);
+  mask-image: linear-gradient(to right, black 0%, transparent 100%);
+}
+.qgdc-dots-r {
+  right: 0;
+  background-image: radial-gradient(circle, #991cffcc 4px, transparent 2px);
+  background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(to left, black 0%, transparent 100%);
+  mask-image: linear-gradient(to left, black 0%, transparent 100%);
+}
+
+/* Ribbon bands (Events: "Check Out Our Events", Speaker Series). A solid band with the same thin cyan/red
+   offset as the active season pill (box-shadow, no extra bars), so the glitch edge never touches content.
+   Both bands use this class and get generous space above and below (set on the section). */
+.qgdc-ribbon {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip; /* the offset can't widen the page */
+  box-shadow: 3px 3px 0 0 #22d3ee, -3px -3px 0 0 #ff5a64;
+}
+.qgdc-ribbon-plum { background: linear-gradient(180deg, #221538 0%, #1a1030 100%); }
+.qgdc-ribbon-violet { background: linear-gradient(180deg, #2a1a45 0%, #21153a 100%); }
+
+/* Leadership cards: a small one-shot glitch on hover (the offset edges shift and settle).
+   Uses the individual `translate` property so it doesn't fight the card's offset classes. */
+@keyframes qgdc-card-glitch {
+  0% { translate: 0 0; }
+  25% { translate: -3px 1px; }
+  50% { translate: 2px -1px; }
+  75% { translate: -1px 2px; }
+  100% { translate: 0 0; }
+}
+.qgdc-glitch:hover .qgdc-glitch-layer { animation: qgdc-card-glitch 0.45s steps(4, end) 1; }
+@media (prefers-reduced-motion: reduce) {
+  .qgdc-glitch:hover .qgdc-glitch-layer { animation: none; }
+}
+
+/* "?" blocks on the About intro: a slow bob, a bump with a small pixel spark on hover.
+   Off under reduced motion (they stay still and no sparks show). */
+@keyframes qgdc-qbob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes qgdc-qbump {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+@keyframes qgdc-spark {
+  0% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(var(--sx), var(--sy)); }
+}
+.qgdc-qblock { animation: qgdc-qbob 4.5s ease-in-out infinite; }
+.qgdc-qblock:hover .qgdc-qblock-body { animation: qgdc-qbump 0.4s ease-out 1; }
+.qgdc-spark {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  opacity: 0;
+  pointer-events: none;
+}
+.qgdc-qblock:hover .qgdc-spark { animation: qgdc-spark 0.5s steps(4, end) 1 forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .qgdc-qblock,
+  .qgdc-qblock:hover .qgdc-qblock-body { animation: none; }
+  .qgdc-qblock:hover .qgdc-spark { animation: none; opacity: 0; }
 }

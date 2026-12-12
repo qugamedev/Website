@@ -1,0 +1,21 @@
+{
+  "season": "2025-2026",
+  "status": "archived",
+  "members": [
+    { "name": "Lillie Amos",       "role": "Co-Chair",           "department": "Co-Chairs",      "image": "lillie.JPG" },
+    { "name": "Arlen Smith",       "role": "Co-Chair",           "department": "Co-Chairs",      "image": "Arlen.jpg" },
+    { "name": "Christian Fiorino", "role": "Website Director",    "department": "Website Team",   "image": "Christian.jpg" },
+    { "name": "Cayla Wong",        "role": "Front-End Developer", "department": "Website Team",   "image": "Cayla.jpg" },
+    { "name": "Alex Georgiyev",    "role": "Back-End Developer",  "department": "Website Team",   "image": "Alex.jpg" },
+    { "name": "Ananya Kollipara",  "role": "Marketing Director",  "department": "Marketing Team", "image": "Ananya.jpg" },
+    { "name": "Phoebe Chan",       "role": "Graphic Designer",    "department": "Marketing Team", "image": "Phoebe.jpg" },
+    { "name": "Evelyn Siewert",    "role": "Graphic Designer",    "department": "Marketing Team", "image": "Evelyn.jpg" },
+    { "name": "Duncan Mahar",      "role": "Social Media Manager", "department": "Marketing Team", "image": "Duncan.jpg" },
+    { "name": "Lauren McQuat",     "role": "Videographer",        "department": "Marketing Team", "image": "Lauren.jpg" },
+    { "name": "Cade Menezes",      "role": "Videographer",        "department": "Marketing Team", "image": "Cade.jpg" },
+    { "name": "Maia Turner",       "role": "Finance Manager",     "department": "Marketing Team", "image": "Maia.jpg" },
+    { "name": "Vivian Webster",    "role": "Events Director",     "department": "Events Team",    "image": "Vivian.jpg" },
+    { "name": "Ethan Xu",          "role": "Events Coordinator",  "department": "Events Team",    "image": "Ethan.jpg" },
+    { "name": "Josh Puusaari",     "role": "Events Coordinator",  "department": "Events Team",    "image": "Josh.jpg" }
+  ]
+}

@@ -2,14 +2,18 @@
 import React from "react";
 
 //import { BrowserRouter as Router, Routes, Route, Link} from "react-router-dom";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 // Pages
 import Header from "./components/Header.jsx";
 import Home from "./components/Home.jsx";
 import GameJam from "./components/Gamejam.jsx";
-import Projects from "./components/Projects.jsx"
+import Games from "./components/Games.jsx"
 import PageNotFound from "./components/404Page.jsx";
+import About from "./components/About.jsx";
+import ClickPop from "./components/ClickPop.jsx";
+import SmoothScroll from "./components/SmoothScroll.jsx";
+import BouncyButtons from "./components/BouncyButtons.jsx";
 
 // Components
 import Footer from "./components/Footer.jsx";
@@ -18,7 +22,10 @@ import Footer from "./components/Footer.jsx";
 import logo from "./assets/images/qgdc_logo.png";
 
 // import `ChakraProvider` component
-import { ChakraProvider } from '@chakra-ui/react';
+import { ChakraProvider, extendTheme } from '@chakra-ui/react';
+
+// Chakra defaults to its own system font; point it at the per-design font variables instead.
+const theme = extendTheme({ fonts: { heading: 'var(--font-display)', body: 'var(--font-body)' } });
 
 // AOS Animations
 import { useEffect } from 'react';
@@ -32,7 +39,7 @@ function App() {
     AOS.refresh();
   }, []);
   return (
-    <ChakraProvider>
+    <ChakraProvider theme={theme}>
       <Router>
         {singlePage ? (
           <Header></Header>
@@ -53,11 +60,16 @@ function App() {
           <Route path='/' element={<Home />} />
           <Route path='/home' element={<Home />} />
           <Route path='/gamejam' element={<GameJam />} />
-          <Route path='/Projects' element={<Projects />} />
+          <Route path='/Games' element={<Games />} />
+          <Route path='/Projects' element={<Navigate to='/Games' replace />} />
+          <Route path='/About' element={<About />} />
           <Route path='*' element={<PageNotFound />} />
           {/* <Route path='/blog' element={<Blog />} /> */}
         </Routes>
         <Footer></Footer>
+        <ClickPop />
+        <SmoothScroll />
+        <BouncyButtons />
       </Router>
     </ChakraProvider>
 
