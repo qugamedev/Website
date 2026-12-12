@@ -1,0 +1,24 @@
+{
+  "season": "2026-2027",
+  "status": "names pending",
+  "names_pending": true,
+  "members": [
+    { "name": "Arlen",         "role": "Co-Chair",            "department": "Co-Chairs",      "image": "" },
+    { "name": "Lillie",        "role": "Co-Chair",            "department": "Co-Chairs",      "image": "" },
+
+    { "name": "Shiv",          "role": "Website Director",    "department": "Website Team",   "image": "" },
+    { "name": "Yun Zhang",     "role": "Back-End Developer",  "department": "Website Team",   "image": "" },
+
+    { "name": "Ariana",        "role": "Marketing Director",  "department": "Marketing Team", "image": "" },
+    { "name": "Duncan",        "role": "Social Media Manager", "department": "Marketing Team", "image": "" },
+    { "name": "Evelyn",        "role": "Graphic Designer",    "department": "Marketing Team", "image": "" },
+    { "name": "Phoebe",        "role": "Graphic Designer",    "department": "Marketing Team", "image": "" },
+    { "name": "Lauren",        "role": "Videographer",        "department": "Marketing Team", "image": "" },
+    { "name": "Maia",          "role": "Finance Manager",     "department": "Marketing Team", "image": "" },
+
+    { "name": "Vivian",        "role": "Events Director",     "department": "Events Team",    "image": "" },
+    { "name": "Ethen Xu",      "role": "Events Coordinator",  "department": "Events Team",    "image": "" },
+    { "name": "Joshua",        "role": "Events Coordinator",  "department": "Events Team",    "image": "" },
+    { "name": "Darwin",        "role": "Events Coordinator/Outreach", "department": "Events Team", "image": "" }
+  ]
+}

@@ -26,7 +26,9 @@ module.exports = {
       },
       fontFamily: {
         brick: ['"NT Brick Sans"', "sans-serif"],
-        archivo: ['"Archivo Black"', "sans-serif"],
+        archivo: ['var(--font-ui)'],
+        body: ['var(--font-body)'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       keyframes: {
         blink: {
