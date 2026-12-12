@@ -3,7 +3,7 @@ import heroShapesSvg from "../assets/images/home_hero_shapes.svg?raw";
 // Shared links (same targets the rest of the homepage already uses).
 export const MEMBER_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSfIM6bP599fRlN6ebaKe1h_lR5QGIu50TTjzRcSiRMhtoW6zQ/viewform";
-export const DISCORD_URL = "https://discord.gg/PDGjGTJR"; // TODO: confirm current invite
+export const DISCORD_URL = "https://discord.gg/ZR5ux7yzwt"; // TODO: confirm current invite
 
 /* ─── Homepage hero (design A "Polish", the club's pick) ─────────────── */
 export function HeroA({ heroStyle }) {
